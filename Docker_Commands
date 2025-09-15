@@ -1,0 +1,21 @@
+docker-compose build (to build the image)
+docker ps (List the running images)
+
+docker ps -a(List running containers)
+
+docker compose up (Start Containers)
+
+docker compose up -d (Run in Detach Mode)
+
+
+docker stop mysql-db (To stop the container)
+
+docker build -t chat-app . (To build the local Image)
+
+docker volume rm mysql_data
+
+
+docker exec -it mysql-db mysql -uroot -p
+
+
+docker build -t chat-app .  (Rebuild the image)
