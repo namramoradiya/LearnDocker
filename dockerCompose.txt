@@ -1,0 +1,35 @@
+version: "3.9"
+services:
+	mysql-db:
+		image: mysql.8.0
+		container: mysql-db
+		environment:
+			MYSQL_ROOT_PASSWORD: 1234
+			MYSQL_DATABASE: chat
+		ports:
+			- "3306:3306"
+		volumes:
+			- mysql_data:/var/lib/mysql
+		networks:
+			- chat-network
+			
+	char-app:
+		build: .
+		container: chat-app
+		ports:
+			- "8080:8080"
+		environment:
+			SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/chat
+			SPRING_DATASOURCE_USERNAME: root
+			SPRING_DATASOURCE_PASSWORD: 1234
+		depends_on:
+			- mysql-db
+		networks:
+			- chat-network
+volumes :
+	mysql_data:
+		
+networks:
+	chat-network:
+	
+			
